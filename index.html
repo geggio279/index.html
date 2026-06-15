@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MarWave — Noleggio Gommoni</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:     #0A1628;
+    --foam:    #F7F9FC;
+    --coral:   #FF5C35;
+    --gold:    #C9A84C;
+    --mid:     #1E3055;
+    --muted:   #6B809A;
+    --card-bg: #132035;
+    --radius:  12px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--foam);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 5%;
+    background: rgba(10,22,40,.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,.2);
+  }
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem; letter-spacing: .12em;
+    color: var(--foam);
+  }
+  .logo span { color: var(--coral); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: rgba(247,249,252,.72); text-decoration: none;
+    font-size: .85rem; letter-spacing: .08em; text-transform: uppercase;
+    font-weight: 500; transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--coral); }
+  .nav-cta {
+    background: var(--coral); color: #fff;
+    border: none; padding: 10px 24px; border-radius: 6px;
+    font-size: .85rem; font-weight: 600; letter-spacing: .06em;
+    text-transform: uppercase; cursor: pointer; transition: background .2s;
+  }
+  .nav-cta:hover { background: #e04a26; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    background: var(--ink);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    position: relative; overflow: hidden;
+    padding: 100px 5% 60px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 70%, #1a3a6e33 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .waves {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 160px; overflow: hidden;
+  }
+  .wave {
+    position: absolute; bottom: 0; left: -50%; width: 200%;
+    border-radius: 40%;
+    animation: wave-anim linear infinite;
+  }
+  .wave-1 { height: 80px; background: rgba(255,92,53,.12); animation-duration: 7s; }
+  .wave-2 { height: 60px; background: rgba(30,48,85,.5); animation-duration: 10s; animation-delay: -3s; }
+  .wave-3 { height: 45px; background: rgba(30,48,85,.8); animation-duration: 13s; animation-delay: -6s; }
+  @keyframes wave-anim { from{transform:rotate(0deg)}  to{transform:rotate(360deg)} }
+
+  .hero-eyebrow {
+    font-size: .75rem; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--gold); font-weight: 600; margin-bottom: 20px;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 10vw, 9rem);
+    line-height: .93; color: var(--foam);
+    margin-bottom: 28px; position: relative; z-index: 1;
+  }
+  .hero-title .accent { color: var(--coral); }
+  .hero-sub {
+    font-size: clamp(1rem, 2vw, 1.2rem); color: rgba(247,249,252,.65);
+    max-width: 520px; line-height: 1.65; margin-bottom: 44px;
+    position: relative; z-index: 1;
+  }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; position: relative; z-index: 1; }
+  .btn-primary {
+    background: var(--coral); color: #fff;
+    border: none; padding: 15px 36px; border-radius: 8px;
+    font-size: 1rem; font-weight: 700; cursor: pointer;
+    letter-spacing: .04em; transition: transform .15s, background .2s;
+  }
+  .btn-primary:hover { background: #e04a26; transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--foam);
+    border: 2px solid rgba(247,249,252,.3); padding: 15px 36px; border-radius: 8px;
+    font-size: 1rem; font-weight: 600; cursor: pointer;
+    letter-spacing: .04em; transition: border-color .2s, color .2s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--foam); color: #fff; }
+
+  .hero-stats {
+    display: flex; gap: 48px; margin-top: 72px;
+    position: relative; z-index: 1; flex-wrap: wrap; justify-content: center;
+    padding-top: 40px;
+    border-top: 1px solid rgba(247,249,252,.12);
+  }
+  .stat-item { text-align: center; }
+  .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 2.8rem; color: var(--foam); line-height: 1; }
+  .stat-num .stat-unit { font-size: 1.4rem; color: var(--coral); }
+  .stat-label { font-size: .72rem; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); margin-top: 4px; }
+
+  /* ── SECTIONS ── */
+  section { padding: 96px 5%; }
+  .section-eyebrow {
+    font-size: .72rem; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--coral); font-weight: 700; margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    line-height: 1; color: var(--ink); margin-bottom: 16px;
+  }
+  .section-sub { font-size: 1.05rem; color: var(--muted); max-width: 560px; line-height: 1.7; }
+
+  /* ── FLEET ── */
+  #flotta { background: var(--ink); }
+  #flotta .section-title, #flotta .section-eyebrow { color: var(--foam); }
+  #flotta .section-eyebrow { color: var(--gold); }
+  #flotta .section-sub { color: rgba(247,249,252,.55); }
+
+  .fleet-filter {
+    display: flex; gap: 10px; flex-wrap: wrap; margin: 40px 0 32px;
+  }
+  .filter-btn {
+    padding: 8px 20px; border-radius: 100px;
+    border: 1px solid rgba(247,249,252,.2);
+    background: transparent; color: rgba(247,249,252,.6);
+    font-size: .82rem; font-weight: 500; cursor: pointer;
+    letter-spacing: .04em; transition: all .2s;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--coral); border-color: var(--coral); color: #fff;
+  }
+
+  .fleet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 24px;
+  }
+
+  .boat-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(201,168,76,.15);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: transform .25s, box-shadow .25s;
+    cursor: pointer;
+  }
+  .boat-card:hover { transform: translateY(-6px); box-shadow: 0 24px 48px rgba(0,0,0,.4); }
+  .boat-card.hidden { display: none; }
+
+  .card-visual {
+    height: 200px; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .card-visual svg { width: 100%; height: 100%; }
+  .card-badge {
+    position: absolute; top: 14px; right: 14px;
+    background: var(--coral); color: #fff;
+    font-size: .7rem; font-weight: 700; letter-spacing: .1em;
+    text-transform: uppercase; padding: 4px 12px; border-radius: 100px;
+  }
+  .card-badge.gold { background: var(--gold); }
+  .card-body { padding: 24px; }
+  .card-name {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.7rem;
+    color: var(--foam); letter-spacing: .06em; margin-bottom: 4px;
+  }
+  .card-subtitle { font-size: .8rem; color: var(--muted); margin-bottom: 18px; }
+  .card-specs {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px;
+  }
+  .spec-item { }
+  .spec-label { font-size: .68rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+  .spec-value { font-size: .95rem; font-weight: 600; color: var(--foam); }
+  .card-license {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(255,92,53,.1); border: 1px solid rgba(255,92,53,.25);
+    border-radius: 6px; padding: 10px 14px;
+    font-size: .8rem; color: rgba(247,249,252,.8); margin-bottom: 16px;
+  }
+  .card-license svg { flex-shrink: 0; }
+  .card-price {
+    display: flex; align-items: baseline; gap: 6px;
+    border-top: 1px solid rgba(247,249,252,.08); padding-top: 16px;
+  }
+  .price-num { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--gold); }
+  .price-unit { font-size: .78rem; color: var(--muted); }
+  .card-btn {
+    width: 100%; margin-top: 14px;
+    background: transparent; color: var(--coral);
+    border: 1.5px solid var(--coral); padding: 11px;
+    border-radius: 7px; font-size: .85rem; font-weight: 600;
+    cursor: pointer; transition: all .2s; letter-spacing: .04em;
+  }
+  .card-btn:hover { background: var(--coral); color: #fff; }
+
+  /* ── LICENZE ── */
+  #licenze { background: var(--foam); }
+  .license-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; margin-top: 48px; }
+  .license-card {
+    background: #fff; border-radius: var(--radius);
+    border: 1px solid #e1e8f0;
+    padding: 30px 28px;
+    transition: box-shadow .2s;
+  }
+  .license-card:hover { box-shadow: 0 12px 36px rgba(10,22,40,.1); }
+  .lic-icon {
+    width: 52px; height: 52px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 18px; font-size: 1.6rem;
+  }
+  .lic-icon.blue { background: #e8f0fe; }
+  .lic-icon.orange { background: #fff0eb; }
+  .lic-icon.red { background: #ffeaea; }
+  .lic-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: .06em; color: var(--ink); margin-bottom: 6px; }
+  .lic-sub { font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; color: var(--coral); font-weight: 700; margin-bottom: 14px; }
+  .lic-desc { font-size: .88rem; color: #556; line-height: 1.65; margin-bottom: 18px; }
+  .lic-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+  .lic-tag {
+    font-size: .72rem; padding: 4px 11px; border-radius: 100px;
+    background: var(--foam); border: 1px solid #dde4ed;
+    color: var(--muted); font-weight: 500;
+  }
+
+  /* ── COME FUNZIONA ── */
+  #come-funziona { background: #0e1e38; }
+  #come-funziona .section-title { color: var(--foam); }
+  #come-funziona .section-eyebrow { color: var(--gold); }
+  #come-funziona .section-sub { color: rgba(247,249,252,.55); }
+
+  .steps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 2px; margin-top: 56px; }
+  .step {
+    padding: 36px 30px;
+    border: 1px solid rgba(247,249,252,.07);
+    position: relative;
+  }
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif; font-size: 4rem;
+    color: rgba(255,92,53,.15); line-height: 1; margin-bottom: 16px;
+  }
+  .step-title { font-size: 1.05rem; font-weight: 700; color: var(--foam); margin-bottom: 10px; }
+  .step-desc { font-size: .85rem; color: rgba(247,249,252,.5); line-height: 1.6; }
+
+  /* ── CONTATTI ── */
+  #contatti { background: var(--foam); }
+  .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .contact-info h3 { font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; color: var(--ink); margin-bottom: 20px; }
+  .contact-info p { color: var(--muted); line-height: 1.7; margin-bottom: 28px; }
+  .info-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+  .info-list li { display: flex; align-items: center; gap: 12px; font-size: .9rem; color: var(--ink); }
+  .info-icon { width: 38px; height: 38px; background: #fff; border: 1px solid #dde4ed; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+
+  .contact-form { background: #fff; padding: 36px; border-radius: var(--radius); border: 1px solid #e1e8f0; }
+  .contact-form h4 { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; color: var(--ink); margin-bottom: 24px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .field { margin-bottom: 16px; }
+  .field label { display: block; font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .field input, .field select, .field textarea {
+    width: 100%; padding: 11px 14px;
+    border: 1.5px solid #dde4ed; border-radius: 7px;
+    font-family: 'Inter', sans-serif; font-size: .9rem; color: var(--ink);
+    background: var(--foam); transition: border-color .2s; outline: none;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--coral); }
+  .field textarea { resize: vertical; min-height: 100px; }
+  .form-submit {
+    width: 100%; background: var(--coral); color: #fff;
+    border: none; padding: 14px; border-radius: 8px;
+    font-size: 1rem; font-weight: 700; cursor: pointer;
+    letter-spacing: .05em; transition: background .2s;
+  }
+  .form-submit:hover { background: #e04a26; }
+  .form-success { display: none; text-align: center; padding: 20px; color: #2a9d5c; font-weight: 600; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #07101f;
+    padding: 56px 5% 32px;
+    color: rgba(247,249,252,.45);
+  }
+  .footer-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 32px; margin-bottom: 40px; }
+  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: .12em; color: var(--foam); }
+  .footer-logo span { color: var(--coral); }
+  .footer-tagline { font-size: .82rem; color: rgba(247,249,252,.35); margin-top: 6px; }
+  .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
+  .footer-links a { color: rgba(247,249,252,.45); text-decoration: none; font-size: .83rem; transition: color .2s; }
+  .footer-links a:hover { color: var(--foam); }
+  .footer-bottom { border-top: 1px solid rgba(247,249,252,.08); padding-top: 24px; font-size: .78rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(7,16,31,.85); backdrop-filter: blur(6px);
+    align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--card-bg); border: 1px solid rgba(201,168,76,.2);
+    border-radius: 16px; max-width: 680px; width: 100%; max-height: 90vh;
+    overflow-y: auto; padding: 36px;
+  }
+  .modal-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 28px; }
+  .modal-title { font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; color: var(--foam); letter-spacing: .06em; }
+  .modal-close { background: none; border: none; color: var(--muted); font-size: 1.6rem; cursor: pointer; line-height: 1; }
+  .modal-close:hover { color: var(--foam); }
+  .modal-visual { height: 220px; border-radius: 10px; overflow: hidden; margin-bottom: 28px; background: #0e1e38; display: flex; align-items: center; justify-content: center; }
+  .modal-visual svg { width: 100%; height: 100%; }
+  .modal-specs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 28px; }
+  .modal-spec { background: rgba(247,249,252,.05); border-radius: 8px; padding: 14px; }
+  .modal-spec-label { font-size: .68rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-bottom: 4px; }
+  .modal-spec-value { font-size: 1.1rem; font-weight: 700; color: var(--foam); }
+  .modal-section-title { font-size: .75rem; text-transform: uppercase; letter-spacing: .14em; color: var(--gold); font-weight: 700; margin-bottom: 12px; }
+  .modal-lic-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
+  .modal-lic-list li { display: flex; align-items: center; gap: 10px; font-size: .88rem; color: rgba(247,249,252,.75); }
+  .modal-lic-list li::before { content: '⚓'; font-size: .8rem; }
+  .modal-equip-list { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+  .modal-equip-list li { background: rgba(247,249,252,.07); border-radius: 6px; padding: 5px 12px; font-size: .8rem; color: rgba(247,249,252,.65); }
+  .modal-price-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 20px; border-top: 1px solid rgba(247,249,252,.08); }
+  .modal-price { font-family: 'Bebas Neue', sans-serif; font-size: 2.4rem; color: var(--gold); }
+  .modal-price small { font-size: 1rem; color: var(--muted); font-family: 'Inter', sans-serif; }
+  .modal-book-btn { background: var(--coral); color: #fff; border: none; padding: 13px 32px; border-radius: 8px; font-size: .95rem; font-weight: 700; cursor: pointer; transition: background .2s; }
+  .modal-book-btn:hover { background: #e04a26; }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .contact-wrap { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .modal-specs-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Mar<span>Wave</span></div>
+  <ul class="nav-links">
+    <li><a href="#flotta">La Flotta</a></li>
+    <li><a href="#licenze">Licenze</a></li>
+    <li><a href="#come-funziona">Come funziona</a></li>
+    <li><a href="#contatti">Contatti</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contatti').scrollIntoView({behavior:'smooth'})">Prenota ora</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-eyebrow">Golfo di Napoli · Noleggio Professionale</div>
+  <h1 class="hero-title">LIBERI<br>SUL <span class="accent">MARE</span></h1>
+  <p class="hero-sub">Gommoni da 40 a 120 cavalli, perfettamente equipaggiati. Dal Vesuvio a Capri, scrivi la tua rotta.</p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="document.getElementById('flotta').scrollIntoView({behavior:'smooth'})">Scopri la flotta</button>
+    <a href="#licenze" class="btn-outline">Quali licenze servono?</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">8<span class="stat-unit">+</span></div>
+      <div class="stat-label">Modelli disponibili</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">40–<span class="stat-unit">120</span></div>
+      <div class="stat-label">Cavalli vapore</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">12<span class="stat-unit">h</span></div>
+      <div class="stat-label">Max durata noleggio</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">100<span class="stat-unit">%</span></div>
+      <div class="stat-label">Equipaggiamento di bordo</div>
+    </div>
+  </div>
+  <div class="waves">
+    <div class="wave wave-1"></div>
+    <div class="wave wave-2"></div>
+    <div class="wave wave-3"></div>
+  </div>
+</section>
+
+<!-- FLOTTA -->
+<section id="flotta">
+  <div class="section-eyebrow">La nostra flotta</div>
+  <h2 class="section-title">SCEGLI IL TUO<br>GOMMONE</h2>
+  <p class="section-sub">Ogni imbarcazione è revisionata, dotata di GPS, radio VHF, kit di sicurezza e tutta la documentazione a bordo.</p>
+
+  <div class="fleet-filter">
+    <button class="filter-btn active" onclick="filterFleet('all', this)">Tutti</button>
+    <button class="filter-btn" onclick="filterFleet('40-60', this)">40–60 CV</button>
+    <button class="filter-btn" onclick="filterFleet('60-90', this)">60–90 CV</button>
+    <button class="filter-btn" onclick="filterFleet('90-120', this)">90–120 CV</button>
+    <button class="filter-btn" onclick="filterFleet('no-license', this)">Senza patente</button>
+  </div>
+
+  <div class="fleet-grid" id="fleetGrid"></div>
+</section>
+
+<!-- LICENZE -->
+<section id="licenze">
+  <div class="section-eyebrow">Normativa vigente</div>
+  <h2 class="section-title">QUALE PATENTE<br>TI SERVE?</h2>
+  <p class="section-sub">Le licenze nautiche in Italia sono disciplinate dal Codice della Nautica da Diporto (D.Lgs. 171/2005). Ecco tutto quello che devi sapere.</p>
+
+  <div class="license-grid">
+    <div class="license-card">
+      <div class="lic-icon blue">🚤</div>
+      <div class="lic-title">SENZA PATENTE</div>
+      <div class="lic-sub">Fino a 40 CV · Entro 1 miglio</div>
+      <p class="lic-desc">Puoi condurre un natante fino a 40,8 CV (30 kW) senza alcuna abilitazione, purché rimanga entro un miglio dalla costa. Limite di velocità: 10 nodi.</p>
+      <div class="lic-tags">
+        <span class="lic-tag">Motore ≤ 40 CV</span>
+        <span class="lic-tag">≤ 1 miglio costa</span>
+        <span class="lic-tag">Velocità max 10 nodi</span>
+        <span class="lic-tag">Età min. 18 anni</span>
+      </div>
+    </div>
+    <div class="license-card">
+      <div class="lic-icon orange">📋</div>
+      <div class="lic-title">PATENTE D</div>
+      <div class="lic-sub">Entro 12 miglia · Da 18 anni</div>
+      <p class="lic-desc">La patente nautica categoria D abilita la conduzione di imbarcazioni da diporto a motore entro 12 miglia dalla costa, senza limitazioni di potenza. Esame teorico + pratico.</p>
+      <div class="lic-tags">
+        <span class="lic-tag">Entro 12 miglia</span>
+        <span class="lic-tag">Motore illimitato</span>
+        <span class="lic-tag">Età min. 18 anni</span>
+        <span class="lic-tag">Esame MIT</span>
+        <span class="lic-tag">Valida 10 anni</span>
+      </div>
+    </div>
+    <div class="license-card">
+      <div class="lic-icon blue">🧭</div>
+      <div class="lic-title">PATENTE C</div>
+      <div class="lic-sub">Senza limiti · Da 18 anni</div>
+      <p class="lic-desc">La categoria C abilita la navigazione senza limiti di distanza dalla costa, sia a motore che a vela, giorno e notte. Richiede anche il corso di abilitazione GMDSS-SRC per la radio.</p>
+      <div class="lic-tags">
+        <span class="lic-tag">Offshore illimitato</span>
+        <span class="lic-tag">Motore + vela</span>
+        <span class="lic-tag">Età min. 18 anni</span>
+        <span class="lic-tag">GMDSS-SRC incluso</span>
+        <span class="lic-tag">Valida 10 anni</span>
+      </div>
+    </div>
+    <div class="license-card">
+      <div class="lic-icon red">⚓</div>
+      <div class="lic-title">PATENTE MOTO D'ACQUA</div>
+      <div class="lic-sub">Jet ski · Da 16 anni</div>
+      <p class="lic-desc">Specifica per la conduzione di moto d'acqua (jet ski). Valida anche per gommoni ≤ 40 CV. Può essere conseguita a partire dai 16 anni con autorizzazione genitoriale.</p>
+      <div class="lic-tags">
+        <span class="lic-tag">Jet ski</span>
+        <span class="lic-tag">Età min. 16 anni</span>
+        <span class="lic-tag">Entro 1 miglio</span>
+        <span class="lic-tag">Esame teorico</span>
+      </div>
+    </div>
+    <div class="license-card">
+      <div class="lic-icon orange">📻</div>
+      <div class="lic-title">ABILITAZIONE VHF</div>
+      <div class="lic-sub">Radio di bordo · Obbligatoria ≥ 12 miglia</div>
+      <p class="lic-desc">L'abilitazione SRC (Short Range Certificate) per radio VHF è obbligatoria per navigare oltre le 12 miglia. In MarWave la forniamo automaticamente con i gommoni da 90 CV in su.</p>
+      <div class="lic-tags">
+        <span class="lic-tag">Obbligatoria offshore</span>
+        <span class="lic-tag">Canale 16 emergenza</span>
+        <span class="lic-tag">Esame MISE</span>
+        <span class="lic-tag">Illimitata</span>
+      </div>
+    </div>
+    <div class="license-card" style="background: linear-gradient(135deg, #fff8ec, #fff); border-color: #f0d89a;">
+      <div class="lic-icon" style="background:#fff3cd;">💡</div>
+      <div class="lic-title" style="color:var(--ink)">RIEPILOGO RAPIDO</div>
+      <div class="lic-sub">Guida in 30 secondi</div>
+      <p class="lic-desc">
+        <strong>40 CV entro 1 miglio</strong> → nessuna licenza<br><br>
+        <strong>40–120 CV entro 12 miglia</strong> → Patente D<br><br>
+        <strong>Oltre 12 miglia</strong> → Patente C + VHF SRC<br><br>
+        Dubbi? Chiamaci — ti consigliamo noi il mezzo giusto.
+      </p>
+      <button class="btn-primary" style="font-size:.85rem;padding:10px 20px" onclick="document.getElementById('contatti').scrollIntoView({behavior:'smooth'})">Chiedici consiglio</button>
+    </div>
+  </div>
+</section>
+
+<!-- COME FUNZIONA -->
+<section id="come-funziona">
+  <div class="section-eyebrow">Il processo</div>
+  <h2 class="section-title">NOLEGGIARE<br>È SEMPLICE</h2>
+  <p class="section-sub">Dalla prenotazione al rientro in porto, pensiamo noi a tutto. Tu devi solo gooderti il mare.</p>
+  <div class="steps-grid">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-title">Scegli il gommone</div>
+      <div class="step-desc">Sfoglia la nostra flotta e scegli la potenza adatta alla tua patente e alla destinazione.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-title">Prenota online</div>
+      <div class="step-desc">Compila il form con data, orario e numero di persone. Conferma con il 30% in anticipo.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-title">Documenti & briefing</div>
+      <div class="step-desc">Al momento del ritiro presenti patente e documento d'identità. Il nostro staff ti fa il briefing di sicurezza.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-title">Vai al largo</div>
+      <div class="step-desc">Il gommone è tuo. GPS impostato, carburante incluso nelle prime 2 ore, radio VHF pronta.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATTI -->
+<section id="contatti">
+  <div class="section-eyebrow">Prenota ora</div>
+  <h2 class="section-title">CONTATTACI</h2>
+  <div class="contact-wrap">
+    <div class="contact-info">
+      <h3>Siamo al porto<br>tutto l'anno</h3>
+      <p>Il nostro team è disponibile per consigliarti il gommone giusto, verificare la tua patente e pianificare la rotta perfetta.</p>
+      <ul class="info-list">
+        <li><span class="info-icon">📍</span>Porto di Pozzuoli, Banchina Nord — Napoli</li>
+        <li><span class="info-icon">📞</span>+39 081 123 4567</li>
+        <li><span class="info-icon">✉️</span>info@marwave.it</li>
+        <li><span class="info-icon">🕐</span>Lun – Dom: 07:00 – 20:00</li>
+      </ul>
+    </div>
+    <div class="contact-form">
+      <h4>Richiedi disponibilità</h4>
+      <div id="contactForm">
+        <div class="form-row">
+          <div class="field"><label>Nome</label><input type="text" placeholder="Mario"></div>
+          <div class="field"><label>Cognome</label><input type="text" placeholder="Rossi"></div>
+        </div>
+        <div class="field"><label>Email</label><input type="email" placeholder="mario@esempio.it"></div>
+        <div class="field"><label>Telefono</label><input type="tel" placeholder="+39 333 000 0000"></div>
+        <div class="form-row">
+          <div class="field"><label>Data noleggio</label><input type="date"></div>
+          <div class="field"><label>Durata</label>
+            <select>
+              <option>Mezza giornata (4h)</option>
+              <option>Giornata intera (8h)</option>
+              <option>12 ore</option>
+              <option>Weekend</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label>Gommone preferito</label>
+          <select>
+            <option value="">— Seleziona —</option>
+            <option>Wave 40 — 40 CV (senza patente)</option>
+            <option>Aqua 50 — 50 CV</option>
+            <option>Ranger 60 — 60 CV</option>
+            <option>Blu 70 — 70 CV</option>
+            <option>Storm 80 — 80 CV</option>
+            <option>Nero 90 — 90 CV</option>
+            <option>Titan 100 — 100 CV</option>
+            <option>Extreme 120 — 120 CV</option>
+          </select>
+        </div>
+        <div class="field"><label>Note aggiuntive</label><textarea placeholder="Destinazione, numero di persone, esigenze particolari..."></textarea></div>
+        <button class="form-submit" onclick="submitForm()">Invia richiesta</button>
+      </div>
+      <div class="form-success" id="formSuccess">
+        ✅ Richiesta inviata con successo!<br>Ti ricontatteremo entro 2 ore.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">Mar<span>Wave</span></div>
+      <div class="footer-tagline">Noleggio Gommoni · Porto di Pozzuoli · Napoli</div>
+    </div>
+    <div class="footer-links">
+      <a href="#flotta">Flotta</a>
+      <a href="#licenze">Licenze</a>
+      <a href="#come-funziona">Come funziona</a>
+      <a href="#contatti">Contatti</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Termini di noleggio</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 MarWave S.r.l. — P.IVA 12345678901</span>
+    <span>Iscritta al RID n. NA-0001 · Assicurazione RC e Kasko inclusa</span>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<script>
+// ── FLEET DATA ──
+const boats = [
+  {
+    id: 1, name: "Wave 40", model: "Joker Boat Coaster 650", range: "no-license",
+    hp: 40, kw: 29.4, length: 6.5, beam: 2.5, persons: 6, speed: 28,
+    fuel: "Benzina", tank: 75, weight: 420,
+    license: "Nessuna patente richiesta (entro 1 miglio)",
+    licenses: ["Nessuna patente — entro 1 miglio dalla costa", "Limite di velocità 10 nodi senza patente", "Solo acque interne o costiere"],
+    equipment: ["GPS Garmin", "Radio VHF", "Kit sicurezza CE", "Ancora + catena", "Estintore", "Cuscini salvagente ×6", "Tettuccio parasole", "Borsa frigo"],
+    price: 150, halfDay: 90,
+    desc: "Ideale per famiglie e principianti. Potente abbastanza per esplorare le baie più belle del golfo rimanendo a vista della costa.",
+    color: "#1a5276",
+  },
+  {
+    id: 2, name: "Aqua 50", model: "Lomac 600 IN", range: "40-60",
+    hp: 50, kw: 36.8, length: 6.0, beam: 2.35, persons: 6, speed: 32,
+    fuel: "Benzina", tank: 80, weight: 390,
+    license: "Patente nautica categoria D",
+    licenses: ["Patente nautica D (entro 12 miglia)", "Età minima conducente: 18 anni", "Validità patente: controllare scadenza"],
+    equipment: ["GPS Lowrance", "Radio VHF Cobra", "Kit sicurezza CE", "Ancora + catena", "Estintore", "Giubbotti ×6", "Tettuccio", "Gavone frigo"],
+    price: 180, halfDay: 110,
+    desc: "Compatto e agile, perfetto per gite in coppia o piccoli gruppi. Eccellente maneggevolezza nei canali e nelle calette.",
+    color: "#1a3a6e",
+  },
+  {
+    id: 3, name: "Ranger 60", model: "Capelli Tempest 700", range: "40-60",
+    hp: 60, kw: 44.1, length: 7.0, beam: 2.6, persons: 7, speed: 36,
+    fuel: "Benzina", tank: 100, weight: 550,
+    license: "Patente nautica categoria D",
+    licenses: ["Patente nautica D (entro 12 miglia)", "Età minima conducente: 18 anni", "EPIRB obbligatorio oltre 6 miglia"],
+    equipment: ["GPS Garmin GPSMAP", "Radio VHF", "Kit sicurezza CE", "Ancora Fortress", "Estintore ×2", "Giubbotti ×7", "Capote", "Cambusa completa", "Doccia di poppa"],
+    price: 220, halfDay: 130,
+    desc: "Il best-seller della flotta. Versatile, stabile, adatto per famiglie e snorkeling. Ottimo rapporto prestazioni/prezzo.",
+    color: "#1a4080",
+  },
+  {
+    id: 4, name: "Blu 70", model: "Zar Formenti 65 SL", range: "60-90",
+    hp: 70, kw: 51.5, length: 6.5, beam: 2.55, persons: 8, speed: 40,
+    fuel: "Benzina", tank: 100, weight: 500,
+    license: "Patente nautica categoria D",
+    licenses: ["Patente nautica D (entro 12 miglia)", "Età minima conducente: 18 anni", "EPIRB raccomandato oltre 6 miglia"],
+    equipment: ["Doppio GPS + Chartplotter", "Radio VHF DSC", "Kit sicurezza CE++", "Ancora + attrezzatura", "Estintori ×2", "Giubbotti ×8", "Capote integrale", "Frigo 12V", "Doccia"],
+    price: 260, halfDay: 155,
+    desc: "Linee pulite e prestazioni brillanti. Scafo a V profondo per navigare spedito anche con leggero moto ondoso.",
+    color: "#154360",
+  },
+  {
+    id: 5, name: "Storm 80", model: "Nuova Jolly Prince 30 CC", range: "60-90",
+    hp: 80, kw: 58.8, length: 7.5, beam: 2.8, persons: 9, speed: 44,
+    fuel: "Benzina", tank: 130, weight: 680,
+    license: "Patente nautica categoria D",
+    licenses: ["Patente nautica D (entro 12 miglia)", "Età minima conducente: 18 anni", "VHF SRC consigliato"],
+    equipment: ["Chartplotter Raymarine", "Radio VHF DSC", "Kit sicurezza SOLAS", "Ancora inox", "Estintori ×2", "Giubbotti ×9", "Tendalino hard-top", "Frigo 20L", "Doccia", "Specchio di poppa"],
+    price: 310, halfDay: 185,
+    desc: "Performance e comfort a bordo. Il console centrale garantisce visibilità panoramica. Per chi vuole arrivare lontano in sicurezza.",
+    color: "#0d2137",
+  },
+  {
+    id: 6, name: "Nero 90", model: "Sacs Strider 9.5", range: "90-120",
+    hp: 90, kw: 66.2, length: 9.5, beam: 3.0, persons: 10, speed: 48,
+    fuel: "Benzina", tank: 150, weight: 900,
+    license: "Patente nautica categoria D",
+    licenses: ["Patente nautica D (entro 12 miglia)", "Abilitazione VHF SRC inclusa", "Età minima conducente: 18 anni"],
+    equipment: ["Chartplotter + Radar Garmin", "Radio VHF DSC + EPIRB", "Kit sicurezza SOLAS+", "Ancora elettrica", "Estintori ×3", "Giubbotti ×10", "T-top rigido", "Frigo 30L", "Doccia calda", "Poggiatesta"],
+    price: 380, halfDay: 230,
+    desc: "Elegante e potente. L'ammiraglia per eccellenza. Tavolo da pranzo a bordo, perfetto per una giornata da nababbi verso Capri.",
+    color: "#0a0f1e",
+  },
+  {
+    id: 7, name: "Titan 100", model: "Lomac GranTurismo 10.5", range: "90-120",
+    hp: 100, kw: 73.5, length: 10.5, beam: 3.15, persons: 11, speed: 50,
+    fuel: "Benzina", tank: 180, weight: 1100,
+    license: "Patente nautica categoria D (o C per oltre 12 miglia)",
+    licenses: ["Patente D (entro 12 miglia) o Patente C", "Abilitazione VHF SRC obbligatoria", "Età minima conducente: 18 anni", "Patente C + SRC per uscite offshore"],
+    equipment: ["Chartplotter Garmin + GPS 4G", "Radio VHF + EPIRB + AIS", "Kit SOLAS completo", "Verricello ancora", "Estintori ×3", "Giubbotti ×11", "Hard-top con illuminazione", "Frigo doppio 50L", "Doccia + WC chimico", "Postazione skipper premium"],
+    price: 450, halfDay: 270,
+    desc: "L'esperienza di navigazione più lussuosa della nostra flotta. Spazio per 11 persone, dotazioni da superyacht. Per giornate indimenticabili.",
+    color: "#070e1c",
+  },
+  {
+    id: 8, name: "Extreme 120", model: "Sacs Rebel 47", range: "90-120",
+    hp: 120, kw: 88.2, length: 9.0, beam: 2.95, persons: 8, speed: 58,
+    fuel: "Benzina", tank: 200, weight: 850,
+    license: "Patente nautica categoria D o C",
+    licenses: ["Patente D o C obbligatoria", "Abilitazione VHF SRC inclusa", "Età minima conducente: 21 anni", "Esperienza minima raccomandata: 2 anni"],
+    equipment: ["Chartplotter Raymarine + Radar", "Radio VHF DSC + EPIRB + MOB", "Kit SOLAS premium", "Ancora inox + catena 30m", "Estintori ×4", "Giubbotti ×8", "Consola sportiva con rollbar", "Frigo 40L", "Doccia calda", "Sedili con ammortizzatori idraulici"],
+    price: 580, halfDay: 350,
+    desc: "Pura adrenalina. Lo scafo da corsa della flotta. 120 CV di potenza pura, velocità da record, per chi sa già cosa vuole.",
+    color: "#110020",
+  },
+];
+
+// ── RENDER BOATS ──
+function boatSVG(color, hp) {
+  return `<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="bg${hp}" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:${color};stop-opacity:1"/>
+        <stop offset="100%" style="stop-color:#0a1628;stop-opacity:1"/>
+      </linearGradient>
+      <linearGradient id="wave${hp}" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" style="stop-color:rgba(255,255,255,0.0)"/>
+        <stop offset="50%" style="stop-color:rgba(255,255,255,0.07)"/>
+        <stop offset="100%" style="stop-color:rgba(255,255,255,0.0)"/>
+      </linearGradient>
+    </defs>
+    <rect width="400" height="200" fill="url(#bg${hp})"/>
+    <!-- water -->
+    <ellipse cx="200" cy="175" rx="220" ry="30" fill="rgba(255,255,255,0.04)"/>
+    <ellipse cx="200" cy="165" rx="180" ry="20" fill="rgba(255,255,255,0.03)"/>
+    <!-- hull -->
+    <path d="M60 130 Q200 95 340 130 L320 155 Q200 165 80 155 Z" fill="rgba(255,255,255,0.12)"/>
+    <path d="M60 130 Q200 95 340 130 L335 138 Q200 148 65 138 Z" fill="rgba(255,255,255,0.18)"/>
+    <!-- console -->
+    <rect x="160" y="108" width="80" height="30" rx="6" fill="rgba(255,255,255,0.12)"/>
+    <rect x="175" y="100" width="50" height="12" rx="3" fill="rgba(255,255,255,0.08)"/>
+    <!-- windscreen -->
+    <path d="M175 108 Q200 98 225 108" stroke="rgba(255,255,255,0.4)" stroke-width="2" fill="none"/>
+    <!-- tubes -->
+    <ellipse cx="200" cy="132" rx="145" ry="18" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="3"/>
+    <!-- engine -->
+    <rect x="182" y="148" width="36" height="18" rx="4" fill="rgba(255,255,255,0.1)"/>
+    <!-- HP label -->
+    <text x="200" y="60" font-family="'Bebas Neue',sans-serif" font-size="36" fill="rgba(255,255,255,0.25)" text-anchor="middle">${hp} CV</text>
+    <!-- wave reflection -->
+    <path d="M20 170 Q80 160 140 170 Q200 180 260 170 Q320 160 380 170" stroke="rgba(255,255,255,0.08)" stroke-width="2" fill="none"/>
+  </svg>`;
+}
+
+function renderCard(boat) {
+  return `
+  <div class="boat-card" data-range="${boat.range}" data-id="${boat.id}" onclick="openModal(${boat.id})">
+    <div class="card-visual">
+      ${boatSVG(boat.color, boat.hp)}
+      <div class="card-badge ${boat.range==='90-120'?'gold':''}">${boat.hp} CV</div>
+    </div>
+    <div class="card-body">
+      <div class="card-name">${boat.name}</div>
+      <div class="card-subtitle">${boat.model}</div>
+      <div class="card-specs">
+        <div class="spec-item"><div class="spec-label">Potenza</div><div class="spec-value">${boat.hp} CV / ${boat.kw} kW</div></div>
+        <div class="spec-item"><div class="spec-label">Lunghezza</div><div class="spec-value">${boat.length} m</div></div>
+        <div class="spec-item"><div class="spec-label">Persone max</div><div class="spec-value">${boat.persons} pax</div></div>
+        <div class="spec-item"><div class="spec-label">Velocità max</div><div class="spec-value">${boat.speed} nodi</div></div>
+      </div>
+      <div class="card-license">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF5C35" stroke-width="2">
+          <rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-4 0v2"/><circle cx="12" cy="14" r="2"/>
+        </svg>
+        ${boat.license}
+      </div>
+      <div class="card-price">
+        <div class="price-num">${boat.price}€</div>
+        <div class="price-unit">/ giornata · ${boat.halfDay}€ mezza giornata</div>
+      </div>
+      <button class="card-btn">Dettagli e prenotazione →</button>
+    </div>
+  </div>`;
+}
+
+document.getElementById('fleetGrid').innerHTML = boats.map(renderCard).join('');
+
+// ── FILTER ──
+function filterFleet(range, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.boat-card').forEach(card => {
+    if (range === 'all' || card.dataset.range === range) {
+      card.classList.remove('hidden');
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+}
+
+// ── MODAL ──
+function openModal(id) {
+  const b = boats.find(x => x.id === id);
+  const modal = document.getElementById('modalContent');
+  modal.innerHTML = `
+    <div class="modal-header">
+      <div>
+        <div class="modal-title">${b.name} — ${b.hp} CV</div>
+        <div style="color:var(--muted);font-size:.85rem;margin-top:4px">${b.model}</div>
+      </div>
+      <button class="modal-close" onclick="closeModalBtn()">✕</button>
+    </div>
+    <div class="modal-visual">${boatSVG(b.color, b.hp)}</div>
+    <p style="color:rgba(247,249,252,.65);font-size:.92rem;line-height:1.7;margin-bottom:24px">${b.desc}</p>
+    <div class="modal-section-title">Dati tecnici</div>
+    <div class="modal-specs-grid">
+      <div class="modal-spec"><div class="modal-spec-label">Potenza</div><div class="modal-spec-value">${b.hp} CV / ${b.kw} kW</div></div>
+      <div class="modal-spec"><div class="modal-spec-label">Lunghezza</div><div class="modal-spec-value">${b.length} m</div></div>
+      <div class="modal-spec"><div class="modal-spec-label">Larghezza</div><div class="modal-spec-value">${b.beam} m</div></div>
+      <div class="modal-spec"><div class="modal-spec-label">Persone max</div><div class="modal-spec-value">${b.persons} pax</div></div>
+      <div class="modal-spec"><div class="modal-spec-label">Velocità max</div><div class="modal-spec-value">${b.speed} nodi</div></div>
+      <div class="modal-spec"><div class="modal-spec-label">Carburante</div><div class="modal-spec-value">${b.fuel}</div></div>
+      <div class="modal-spec"><div class="modal-spec-label">Serbatoio</div><div class="modal-spec-value">${b.tank} L</div></div>
+      <div class="modal-spec"><div class="modal-spec-label">Peso</div><div class="modal-spec-value">${b.weight} kg</div></div>
+    </div>
+    <div class="modal-section-title">Licenze necessarie</div>
+    <ul class="modal-lic-list">${b.licenses.map(l=>`<li>${l}</li>`).join('')}</ul>
+    <div class="modal-section-title">Dotazioni di bordo</div>
+    <ul class="modal-equip-list">${b.equipment.map(e=>`<li>${e}</li>`).join('')}</ul>
+    <div class="modal-price-row">
+      <div>
+        <div class="modal-price">${b.price}€ <small>/ giornata</small></div>
+        <div style="color:var(--muted);font-size:.82rem;margin-top:2px">Mezza giornata: ${b.halfDay}€ · Carburante incluso prime 2h</div>
+      </div>
+      <button class="modal-book-btn" onclick="bookBoat('${b.name}')">Prenota questo gommone</button>
+    </div>
+  `;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modalOverlay')) {
+    document.getElementById('modalOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
+function closeModalBtn() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function bookBoat(name) {
+  closeModalBtn();
+  document.getElementById('contatti').scrollIntoView({behavior:'smooth'});
+  setTimeout(() => {
+    const sel = document.querySelector('#contatti select');
+    for (let opt of sel.options) {
+      if (opt.text.startsWith(name.split(' ')[0]+' '+name.split(' ')[1])) { sel.value = opt.value; break; }
+    }
+  }, 600);
+}
+
+// ── FORM ──
+function submitForm() {
+  document.getElementById('contactForm').style.display = 'none';
+  document.getElementById('formSuccess').style.display = 'block';
+}
+
+// ESC key
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModalBtn();
+});
+</script>
+</body>
+</html>
